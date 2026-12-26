@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Education | SportVision Hub</title>
+  <meta name="description" content="Learn video AI through sports footage, practical tutorials, field labs, and projects with coaches.">
+  <meta name="theme-color" content="#080e0c">
+      <link rel="icon" href="media/mark.svg">
+      <link rel="stylesheet" href="svh-v6.css?v=10">
+  <script src="svh-v6.js?v=10" defer></script>
+</head>
+<body class="education">
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <div class="shell bar">
+    <a href="index.html" class="brand"><img alt="" width="36" height="36" src="media/mark.svg">SportVision Hub</a>
+    <nav id="primary" aria-label="Main">
+      <div class="nav-group"><a href="sports-ai.html">Sports AI</a><button type="button" aria-label="Sports AI sections" aria-expanded="false" aria-controls="sub-sports-ai"><svg class="icon down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+      <div class="subnav" id="sub-sports-ai" hidden>
+        <a href="sports-ai.html#clips">Automatic Clip Generation</a>
+        <a href="sports-ai.html#reports">Automated Report Generation</a>
+        <a href="sports-ai.html#clustering">Semantic Clip Clustering</a>
+        <a href="sports-ai.html#tagging">Automatic Video Tagging</a>
+        <a href="sports-ai.html#dashboards">Interactive Analytics Dashboards</a>
+      </div></div>
+      <div class="nav-group"><a aria-current="page" href="education.html">Education</a><button type="button" aria-label="Education sections" aria-expanded="false" aria-controls="sub-education"><svg class="icon down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+      <div class="subnav" id="sub-education" hidden>
+      <a href="education.html#pathways">Learning Pathways</a>
+      <a href="education.html#tutorials">Video AI Tutorials</a>
+      <a href="education.html#labs">Hands-on Field Labs</a>
+      <a href="education.html#resources">Teaching Resources</a>
+      <a href="education.html#projects">Coach-Driven Projects</a></div></div>
+      <div class="nav-group"><a href="campuses.html">Campuses</a><button type="button" aria-label="Campuses sections" aria-expanded="false" aria-controls="sub-campuses"><svg class="icon down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+      <div class="subnav" id="sub-campuses" hidden>
+      <a href="campuses.html#auburn">Auburn University</a>
+      <a href="campuses.html#alabama">The University of Alabama</a>
+      <a href="campuses.html#utsa">UT San Antonio</a>
+      <a href="campuses.html#expand">Future Campus Collaborators</a></div></div>
+    </nav>
+    <a class="btn join-btn" href="join.html" >Join Us <svg class="icon up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+  </div>
+</header>
+<main id="main">
+  <section class="banner edu-hero">
+    <div class="shell"><p class="eyebrow">Education</p><h1>Learn AI Through<br><em>Sports Video</em></h1>
+      <p class="lead">Develop practical AI and data literacy through real-world sports video analysis.</p>
+      <a class="btn" href="#pathways">Learning Pathways <svg class="icon down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></a>
+    </div>
+  </section>
+  <section class="block" id="pathways"><div class="shell split"><div><p class="eyebrow">Learning Pathways</p><h2>From classroom to sideline</h2><p>New to sports analytics? Start with one possession and a question from a coach. Follow the same play through all six steps.</p></div><div><ol class="sequence">
+      <li>
+      <h3>Understand</h3><p>Read the match clock and identify the players, field position, and game phase.</p></li>
+      <li>
+      <h3>Extract</h3><p>Mark the start and end of a possession. Save enough footage to see how the play developed.</p></li>
+      <li>
+      <h3>Analyze</h3><p>Use computer vision, statistics, and vision-language models to describe and compare sequences.</p></li>
+      <li>
+      <h3>Validate</h3><p>Check model-generated tags, reports, and patterns against the original footage.</p></li>
+      <li>
+      <h3>Communicate</h3><p>Choose the clips that best explain the finding to a coach. Include an exception.</p></li>
+      <li>
+      <h3>Apply</h3><p>Work with faculty and coaches to answer a question from the next match or training session.</p></li></ol></div></div></section>
+  <section class="block" id="tutorials"><div class="shell split"><div><p class="eyebrow">Video AI Tutorials</p><h2>Work with real footage</h2><p>Use footage approved for your course and tools. Keep a link to the original play with every output.</p></div><div>
+      <details>
+      <summary>Find the start of a possession</summary><div class="answer">Watch a change of possession at half speed. Mark the first touch, then the first controlled pass. Cut a clip from each starting point and compare what a reviewer can infer. Write down which definition you used.</div>
+      </details>
+      <details>
+      <summary>Track a player through a crowded frame</summary><div class="answer">Pick one player. Pause every second and mark their position on a field diagram. Leave a gap when the player leaves the frame. Compare your path with a tracker and note where it switches identities.</div>
+      </details>
+      <details>
+      <summary>Write a video description with a vision-language model</summary><div class="answer">For an approved clip, ask the model to list visible actions in time order, with a timestamp for each. Compare its description with your own notes. Separate visible movement from inferred intent.</div>
+      </details>
+      <details>
+      <summary>Explore embeddings, UMAP, and clustering</summary><div class="answer">Represent each approved clip with a vector from the same video model. Normalize the vectors, then compare nearby clips using cosine similarity. Use UMAP to plot the vectors in two dimensions. Cluster the original vectors and color the plot by cluster. Watch examples and outliers to check whether the groups reflect tactics or just camera angles.</div>
+      </details></div></div></section>
+  <section class="block" id="labs"><div class="shell split"><div><p class="eyebrow">Hands-on Field Labs</p><h2>How reliable is the report?</h2><p>Use these checks before sharing an AI-generated observation with a team.</p></div><div>
+      <details>
+      <summary>Check the clip boundary</summary><div class="answer">The match clock says 63:42, but the clip starts at the shot. Move the start back eight seconds. Which pass would the original clip have missed? Record the clock offset and retain both versions.</div>
+      </details>
+      <details>
+      <summary>Audit an AI description</summary><div class="answer">Compare the draft with the clip. Mark each pass, player identity and outcome as visible, contradicted or unknown. Keep the original draft alongside the reviewed version.</div>
+      </details>
+      <details>
+      <summary>Choose the denominator</summary><div class="answer">Six of 20 shots followed a cutback. That gives the share of shots from cutbacks. To estimate how often cutbacks lead to shots, collect all cutbacks, including those without a shot.</div>
+      </details>
+      <details>
+      <summary>Design a fine-tuning study</summary><div class="answer">Use only approved examples. Split by match before training. Compare the baseline and fine-tuned models on the same unseen matches, counting missed actions and unsupported claims.</div>
+      </details></div></div></section>
+  <section class="block" id="resources"><div class="shell split"><div><p class="eyebrow">Teaching Resources</p><h2>Run a clip review</h2></div><div>
+      <h3>Pair students for an independent review</h3><p>Give both reviewers the same footage and event definition. Ask each to record timestamps, evidence, and uncertainty before comparing their findings.</p>
+      <h3>Review the handoff</h3><p>Can another analyst locate the exact play? Does the report distinguish observation from interpretation? Ask the coach which finding could change a training session.</p><a class="btn outline" download href="media/clip-review.csv">Download Review Sheet (CSV) <svg class="icon down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></a></div></div></section>
+  <section class="block" id="projects"><div class="shell split"><div><p class="eyebrow">Coach-Driven Projects</p><h2>How does our opponent escape pressure?</h2></div><div><p>Use
+      <a href="sports-ai.html#clustering">semantic clip clustering</a> to find recurring ways an opponent plays out of a press.</p><ol class="sequence">
+      <li>
+      <h3>Build a sample</h3><p>Collect possessions across matches, including unsuccessful attempts. Reserve a match for validation.</p></li>
+      <li>
+      <h3>Review the groups</h3><p>Have two analysts name each pattern independently. Record disagreements and check the patterns on the reserved match.</p></li>
+      <li>
+      <h3>Brief the coach</h3><p>Show a recurring outlet pass, a counterexample, and the number of possessions reviewed. Link each observation to a clip.</p></li></ol></div></div></section>
+  <section class="tint"><div class="shell cta"><div><h2>Bring a question to the field</h2><p>Start a student project with a faculty mentor and a coaching staff.</p></div><a class="btn" href="join.html#students">Start Your Journey <svg class="icon arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></section>
+</main>
+<footer>
+  <div class="shell">
+    <div class="foot-head"><a href="index.html" class="brand"><img alt="" width="36" height="36" src="media/mark.svg">SportVision Hub</a><span>Open Technology. Shared Knowledge. Real-World Impact.</span></div>
+    <div class="foot-links"><a href="sports-ai.html">Sports AI</a><a href="education.html">Education</a><a href="campuses.html">Campuses</a><a href="join.html">Join Us</a>
+      <a href="sports-ai.html#credits">Film credits</a></div>
+  </div>
+</footer>
+</body>
+</html>

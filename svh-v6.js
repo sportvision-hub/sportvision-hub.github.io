@@ -1,143 +1,189 @@
 (() => {
-  const video = document.getElementById('demo');
-  const pipeline = document.getElementById('pipeline');
-  const education = document.getElementById('education');
-  const log = window.svhPlayback = [];
-  let active = false;
-  let generation = 0;
-  let attempts = 0;
-  let timer;
-  let frameRequest;
-  let painting = false;
-  let frames = 0;
-  let mediaTime = null;
+  // Preserve bookmarks from the original two-section site.
+  const redirects = {
+    '#pipeline': 'sports-ai.html#pipeline',
+    '#education': 'education.html',
+    '#credits': 'sports-ai.html#credits',
+    '#campuses': 'campuses.html',
+    '#join': 'join.html'
+  }
+  const toggles = [...document.querySelectorAll('#primary button')]
+  function toggle(button, open) {
+    button.setAttribute('aria-expanded', String(open))
+    document.getElementById(button.getAttribute('aria-controls')).hidden = !open
+  }
+  function closeMenus() {
+    toggles.forEach(button => toggle(button, false))
+  }
+  document.addEventListener('click', event => {
+    const target = event.target.closest('#primary button')
+    const opening = target?.getAttribute('aria-expanded') === 'false'
+    closeMenus()
+    if (opening) toggle(target, true)
+  })
+  document.addEventListener('keydown', event => {
+    if (event.key !== 'Escape') return
+    const open = toggles.find(button => button.getAttribute('aria-expanded') === 'true')
+    if (open) {
+      toggle(open, false)
+      open.focus()
+    }
+  })
+  document.addEventListener('focusin', event => {
+    if (!event.target.closest('header')) closeMenus()
+  })
 
-  function record(event) {
-    const style = getComputedStyle(video);
-    const box = video.getBoundingClientRect();
-    log.push({
-      ms: Math.round(performance.now()), event, generation, attempts,
-      paused: video.paused, readyState: video.readyState,
-      currentTime: video.currentTime, error: video.error?.code ?? null,
-      frames, mediaTime, display: style.display, visibility: style.visibility,
-      opacity: style.opacity, width: box.width, height: box.height,
-      page: document.visibilityState
-    });
-    if (log.length > 100) log.shift();
+  const choices = [...document.querySelectorAll('.choices a')]
+  const panels = [...document.querySelectorAll('.panels article')]
+  function showPanel(hash) {
+    const active = choices.find(link => link.hash === hash) || choices[0]
+    choices.forEach(link => {
+      if (link === active) link.setAttribute('aria-current', 'true')
+      else link.removeAttribute('aria-current')
+    })
+    panels.forEach(panel => { panel.hidden = '#' + panel.id !== active.hash })
+  }
+  choices.forEach(link => {
+    link.addEventListener('click', event => {
+      if (event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return
+      event.preventDefault()
+      if (location.hash !== link.hash) history.pushState(null, '', link.hash)
+      showPanel(link.hash)
+      if (matchMedia('(max-width: 760px)').matches) {
+        document.querySelector(link.hash).scrollIntoView({ block: 'nearest' })
+      }
+    })
+  })
+  function route() {
+    const hash = location.hash
+    if (document.body.classList.contains('home') && redirects[hash]) {
+      location.replace(redirects[hash])
+      return
+    }
+    if (choices.length && (!hash || choices.some(link => link.hash === hash) || !document.querySelector('.choices [aria-current]'))) showPanel(hash)
+    const section = document.getElementById(hash.slice(1))
+    const disclosure = section?.closest('details')
+    if (disclosure) disclosure.open = true
+    if (section?.matches('.panels article, details')) section.scrollIntoView({ block: 'nearest' })
+  }
+  window.addEventListener('hashchange', route)
+  route()
+
+  // Unconfirmed roles are available in the local review copy only.
+  if (document.body.classList.contains('campuses') &&
+    (location.protocol === 'file:' || ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname))) {
+    const preview = document.createElement('script')
+    preview.src = 'campus-preview.js'
+    document.head.append(preview)
   }
 
-  function observeFrame(now, metadata) {
-    frames++;
-    mediaTime = metadata.mediaTime;
-    if (frames === 1) record('first frame');
-    if (active) frameRequest = video.requestVideoFrameCallback(observeFrame);
+  document.querySelectorAll('.panels form').forEach(form => {
+    form.addEventListener('submit', async event => {
+      event.preventDefault()
+      const data = new FormData(form)
+      const campus = data.get('campus').trim()
+      const greeting = 'Hello, my name is ' + data.get('person').trim() + (campus ? ' from ' + campus : '') + '.'
+      const message = [greeting, form.closest('article').dataset.intro, data.get('interest').trim()].join('\n\n')
+      const status = form.querySelector('output')
+      try {
+        await navigator.clipboard.writeText(message)
+        status.textContent = 'Introduction copied. You can paste it into an email.'
+      } catch {
+        status.textContent = 'Select and copy your introduction below.\n\n' + message
+      }
+    })
+  })
+
+  const example = document.getElementById('example')
+  if (example?.showModal) {
+    const player = example.querySelector('video')
+    const title = example.querySelector('h2')
+    const credits = example.querySelector('a')
+    document.querySelectorAll('.solution').forEach(link => {
+      link.addEventListener('click', event => {
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return
+        event.preventDefault()
+        title.textContent = link.querySelector('h2').textContent
+        example.querySelector('.sample-tags').hidden = link.id !== 'tagging'
+        player.src = link.href
+        example.showModal()
+        player.play().catch(() => { /* Native controls are available for manual playback. */ })
+      })
+    })
+    example.addEventListener('close', () => {
+      player.pause()
+      player.removeAttribute('src')
+      player.load()
+    })
+    example.addEventListener('click', event => {
+      if (event.target === example) example.close()
+    })
+    credits.addEventListener('click', () => {
+      example.close()
+      document.getElementById('credits').open = true
+    })
+  }
+
+  const video = document.getElementById('demo')
+  if (!video) return
+  const playback = document.getElementById('playback')
+  video.defaultMuted = video.muted = video.playsInline = true
+  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches
+  let pausedByUser = reduceMotion
+  let pending = 0
+  let retry
+
+  function play(attempt = 1) {
+    if (document.hidden || pausedByUser || video.error) return
+    if (!video.hasAttribute('src')) video.src = video.dataset.src
+    video.play().catch(() => { /* The inline play button remains available. */ })
+    if (!playback || attempt >= 4) return
+    // Retry a stalled first paint in Safari without reloading the file.
+    const time = video.currentTime
+    clearTimeout(retry)
+    retry = setTimeout(() => {
+      if (pausedByUser || document.hidden || video.error) return
+      if (video.paused || (video.readyState >= 3 && video.currentTime === time)) {
+        video.pause()
+        play(attempt + 1)
+      }
+    }, 1500)
   }
 
   function stop() {
-    generation++;
-    active = false;
-    painting = false;
-    clearTimeout(timer);
-    if (frameRequest != null) video.cancelVideoFrameCallback(frameRequest);
-    frameRequest = null;
-    video.pause();
+    clearTimeout(retry)
+    cancelAnimationFrame(pending)
+    video.pause()
   }
-
-  function checkProgress() {
-    clearTimeout(timer);
-    const time = video.currentTime;
-    const count = frames;
-    timer = setTimeout(() => {
-      timer = undefined;
-      if (!active || video.error || document.hidden) return;
-      const moving = Math.abs(video.currentTime - time) > 0.05;
-      const rendered = !video.requestVideoFrameCallback || frames > count + 1;
-      record(video.paused ? 'paused' : !moving ? 'clock stalled' :
-        !rendered ? 'clock only' : 'progress');
-      if (!video.paused && moving && rendered) return;
-      // Wait for canplay during network buffering. Never reload the file.
-      if (video.readyState < 3 && !video.paused) return;
-      if (attempts < 4) {
-        video.pause();
-        afterPaint();
-      }
-    }, 1500);
-  }
-
-  function play() {
-    const id = generation;
-    const attempt = ++attempts;
-    video.muted = true;
-    record('play requested');
-    const result = status => {
-      if (generation === id && attempt === attempts) record(status);
-    };
-    try {
-      Promise.resolve(video.play()).then(
-        () => result('play resolved'),
-        error => result('play rejected: ' + error.name)
-      );
-    } catch (error) {
-      result('play threw: ' + error.name);
-    }
-    checkProgress();
-  }
-
   function afterPaint() {
-    if (!active || painting || attempts >= 4 || video.error) return;
-    painting = true;
-    const id = generation;
-    requestAnimationFrame(() => requestAnimationFrame(() => {
-      if (generation !== id) return;
-      painting = false;
-      if (document.hidden || pipeline.hidden || !video.getClientRects().length) return;
-      if (!video.hasAttribute('src')) video.src = video.dataset.src;
-      play();
-    }));
+    cancelAnimationFrame(pending)
+    if (document.hidden) return stop()
+    if (pausedByUser || !video.paused) return
+    pending = requestAnimationFrame(() => {
+      pending = requestAnimationFrame(() => play())
+    })
   }
 
-  function route(event) {
-    const edu = location.hash === '#education';
-    pipeline.hidden = edu;
-    education.hidden = !edu;
-    record(event.type);
-    if (edu || document.hidden) {
-      if (active) stop();
-      return;
-    }
-    if (!active) {
-      active = true;
-      attempts = frames = 0;
-      mediaTime = null;
-      if (video.requestVideoFrameCallback) {
-        frameRequest = video.requestVideoFrameCallback(observeFrame);
-      }
-      afterPaint();
-    } else if (event.type === 'pageshow') {
-      if (!attempts) afterPaint();
-      else checkProgress();
-    }
-  }
-
-  video.defaultMuted = video.muted = video.playsInline = true;
-  for (const name of ['loadeddata', 'canplay', 'playing', 'pause', 'waiting', 'error']) {
-    video.addEventListener(name, () => {
-      record(name);
-      if (name === 'error') {
-        clearTimeout(timer);
-        video.classList.add('media-error');
-      } else if (active && !painting && attempts && timer === undefined && name !== 'waiting') {
-        checkProgress();
-      }
-    });
-  }
-  window.addEventListener('hashchange', route);
-  window.addEventListener('pageshow', route);
-  window.addEventListener('pagehide', stop);
-  document.addEventListener('visibilitychange', route);
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', route, { once: true });
+  if (playback) {
+    playback.addEventListener('click', () => {
+      pausedByUser = !video.paused
+      if (pausedByUser) stop()
+      else play()
+    })
+    video.addEventListener('play', () => { playback.textContent = 'Pause video' })
+    video.addEventListener('pause', () => { playback.textContent = 'Play video' })
+    window.addEventListener('pageshow', afterPaint)
+    document.addEventListener('visibilitychange', afterPaint)
+    afterPaint()
   } else {
-    route({ type: 'initial' });
+    video.preload = 'metadata'
+    video.src = video.dataset.src
+    if (!location.hash) afterPaint()
   }
-})();
+  video.addEventListener('error', () => {
+    if (playback) playback.hidden = true
+    const note = playback ? playback.previousElementSibling : video.nextElementSibling
+    note.insertAdjacentHTML('afterbegin', '<a href="media/svh-v6.mp4">Open the MP4 directly</a> · ')
+  }, { once: true })
+  window.addEventListener('pagehide', stop)
+})()
