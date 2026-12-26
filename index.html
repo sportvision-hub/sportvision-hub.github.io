@@ -6,9 +6,10 @@
   <title>SportVision Hub | Video-Centric AI for Collegiate Sports</title>
   <meta name="description" content="An open, video-centric AI initiative connecting students, researchers, and collegiate sports teams across campuses.">
   <meta name="theme-color" content="#080e0c">
-      <link rel="icon" href="media/mark.svg">
-      <link rel="stylesheet" href="svh-v6.css?v=10">
-  <script src="svh-v6.js?v=10" defer></script>
+  <link rel="icon" href="media/mark.svg">
+  <link rel="stylesheet" href="svh-v6.css?v=13">
+  <link rel="stylesheet" href="campuses.css?v=5">
+  <script src="svh-v6.js?v=12" defer></script>
 </head>
 <body class="home">
 <a class="skip" href="#main">Skip to content</a>
@@ -43,42 +44,61 @@
 </header>
 <main id="main">
   <section class="home-film" aria-label="From full match to game plan">
+    <h1 class="visually-hidden">SportVision Hub — Video AI for collegiate sports</h1>
     <video id="demo" muted loop playsinline webkit-playsinline preload="auto"
       disablepictureinpicture disableremoteplayback poster="media/svh-v6.jpg"
       data-src="media/svh-v6.mp4" aria-label="Silent sports video analysis demonstration"></video>
     <div class="shell film-caption">
-      <p>Illustrative demo. The reports and metrics are examples. <a href="sports-ai.html#credits">Film credits</a></p>
+      <p>This demo shows how AI turns match footage into clips and coaching reports. <a href="sports-ai.html#credits">Film credits</a></p>
       <button type="button" id="playback" aria-controls="demo">Play video</button>
     </div>
   </section>
-  <section class="hero">
-    <div class="shell hero-copy">
-      <p class="eyebrow">Video-Centric AI for Collegiate Sports</p>
-      <h1>From Video to Intelligence.<br><em>From Classroom <span>to Sideline.</span></em></h1>
-      <p class="lead">An open, video-centric AI initiative connecting students, researchers, and collegiate sports teams across campuses.</p>
-      <div class="actions">
-        <a class="btn" href="sports-ai.html">Explore Sports AI <svg class="icon arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+  <div class="shell home-network">
+    <section aria-labelledby="network-heading">
+      <div class="network-hero">
+        <div class="network-copy">
+          <h2 id="network-heading">Across Campuses</h2>
+        </div>
+        <dl class="network-stats" aria-label="Network overview">
+          <div><dt>Campuses</dt><dd>3</dd></div>
+          <div><dt>Students</dt><dd><span aria-hidden="true">—</span><span class="visually-hidden">Not yet reported</span></dd></div>
+          <div><dt>Sports Team</dt><dd>1</dd></div>
+        </dl>
       </div>
-    </div>
-  </section>
-  <section class="tint" aria-label="Our approach">
-    <div class="shell features">
-      <a href="sports-ai.html#context"><svg class="icon video" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M4 5h10a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Zm12 5 6-3v10l-6-3"/></svg><h2>Understand Video</h2><p>Find the moments that explain a play.</p><svg class="icon up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
-      <a href="education.html"><svg class="icon edu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M1 9 12 4l11 5-11 5L1 9Zm5 3v5q6 5 12 0v-5m4-2v7"/></svg><h2>Empower Students</h2><p>Learn AI through hands-on field labs.</p><svg class="icon up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
-      <a href="campuses.html"><svg class="icon network" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M12 8a3 3 0 1 0 0-6 3 3 0 1 0 0 6ZM5 22a3 3 0 1 0 0-6 3 3 0 1 0 0 6Zm14 0a3 3 0 1 0 0-6 3 3 0 1 0 0 6Zm-7-14v4m-7 4v-2a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v2"/></svg><h2>Connect Campuses</h2><p>Bring faculty, students, and coaches together.</p><svg class="icon up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
-    </div>
-  </section>
-  <section class="block" id="mission"><div class="shell split"><div><p class="eyebrow">Our mission</p><h2>Video-Centric AI for Collegiate Sports</h2></div><div><p>SportVision Hub is an open, cross-campus research and education initiative dedicated to advancing video-centric artificial intelligence for collegiate sports.</p>
-      <p>We develop AI technologies that transform long-form sports videos into meaningful clips, contextual information, semantic patterns, structured reports, and actionable insights.</p>
-      <p>Our mission is to shorten the path from learning to real-world impact by providing accessible AI tools, practical video analytics education, and opportunities for students to work directly with coaches and researchers.</p>
-      <p>Through cross-campus collaboration, we aim to build a sustainable ecosystem where students learn, researchers innovate, and coaches benefit from evidence-driven sports intelligence.</p></div></div></section>
-  <section class="banner"><div class="shell"><p class="eyebrow">Cross-campus network</p><h2>Our Campus Network</h2><p>Share teaching materials and AI tools while working with a team on your own campus.</p><a class="btn" href="campuses.html">Explore Campuses <svg class="icon arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></section>
+      <div class="school-grid">
+        <a id="auburn" class="school school-head" href="campuses.html#auburn">
+          <span class="school-name">Auburn University</span>
+          <span class="school-place">Auburn, AL</span>
+        </a>
+        <a id="alabama" class="school school-head" href="campuses.html#alabama">
+          <span class="school-name">The University of Alabama</span>
+          <span class="school-place">Tuscaloosa, AL</span>
+        </a>
+        <a id="utsa" class="school school-head" href="campuses.html#utsa">
+          <span class="school-name">UT San Antonio</span>
+          <span class="school-place">San Antonio, TX</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="athletics" aria-labelledby="athletics-heading">
+      <h2 id="athletics-heading">Athletics Collaborations</h2>
+      <div class="team">
+        <a href="https://auburntigers.com/sports/soccer" target="_blank" rel="noopener noreferrer">Auburn Women’s Soccer</a>
+        <p>NCAA Division I <span aria-hidden="true">|</span> SEC</p>
+      </div>
+    </section>
+  </div>
 </main>
 <footer>
   <div class="shell">
-    <div class="foot-head"><a href="index.html" class="brand"><img alt="" width="36" height="36" src="media/mark.svg">SportVision Hub</a><span>Open Technology. Shared Knowledge. Real-World Impact.</span></div>
-    <div class="foot-links"><a href="sports-ai.html">Sports AI</a><a href="education.html">Education</a><a href="campuses.html">Campuses</a><a href="join.html">Join Us</a>
-      <a href="sports-ai.html#credits">Film credits</a></div>
+    <a href="index.html" class="brand"><img alt="" width="36" height="36" src="media/mark.svg">SportVision Hub</a>
+    <nav class="foot-links" aria-label="Footer">
+      <a href="sports-ai.html">Sports AI</a>
+      <a href="education.html">Education</a>
+      <a href="campuses.html">Campuses</a>
+      <a href="join.html">Join Us</a>
+    </nav>
   </div>
 </footer>
 </body>

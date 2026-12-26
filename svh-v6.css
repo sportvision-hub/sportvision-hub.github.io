@@ -31,7 +31,7 @@ button, .btn, .brand, .meta span { display: inline-flex; align-items: center; ju
 :focus-visible { outline: 3px solid var(--lime); outline-offset: 4px }
 .shell { width: var(--shell); margin-inline: auto }
 .tint { background: var(--tint); border-block: 1px solid var(--line) }
-.btn, .brand, header a, .features a, footer a, .choices a { text-decoration: none }
+.btn, .brand, header a, footer a, .choices a { text-decoration: none }
 .btn {
   background: var(--lime); color: #10180d; border-radius: 8px; font-size: 16px;
   line-height: 1.3; font-weight: 600; min-height: 52px; padding: 14px 23px; gap: 14px;
@@ -74,31 +74,48 @@ header { position: relative; z-index: 5; border-bottom: 1px solid #ffffff20; bac
 .nav-group > a, .join-btn { white-space: nowrap }
 .nav-group:first-child .subnav { left: 0; right: auto }
 
-/* Keep the original 16:9 film intact beneath the navigation. */
+/* Home */
+.home {
+  --shell: min(94%, 1520px);
+  --ink: #020406;
+  --line: #263135;
+  background: var(--ink);
+}
+.home header, .home footer { background: #060c0e }
+.home .bar { width: var(--shell) }
+.home-film { border-bottom: 1px solid var(--line) }
 .home-film video {
   max-height: calc(100vh - var(--bar-height) - 1px);
   max-height: calc(100svh - var(--bar-height) - 1px);
   object-fit: contain;
   background: #000 url(media/svh-v6.jpg) center / contain no-repeat;
 }
-.film-caption { display: flex; align-items: center; justify-content: space-between; gap: 16px; font-size: 14px; padding-block: 8px }
-#playback { color: var(--lime); white-space: nowrap; min-height: 44px }
+.film-caption { display: flex; align-items: center; justify-content: space-between; gap: 16px; font-size: 14px; padding-block: 3px }
+#playback { color: var(--lime); white-space: nowrap; min-height: 44px; gap: 7px }
+#demo:paused ~ .film-caption #playback::before {
+  content: "";
+  border-block: .4em solid transparent;
+  border-left: .65em solid;
+}
+#demo:playing ~ .film-caption #playback::before {
+  content: "";
+  width: .22em;
+  height: .76em;
+  border-inline: .2em solid;
+}
 #playback:hover { text-decoration: underline }
-.hero { border-top: 1px solid var(--line) }
-.hero-copy { padding-block: var(--pad) }
-.hero h1 { font-size: clamp(36px, 4.02vw, 68px); letter-spacing: -.055em; line-height: 1.11 }
-.features { display: grid; grid-template-columns: repeat(3, 1fr); padding-block: clamp(36px, 3.2vw, 66px) }
-.features a { position: relative; color: white; padding-inline: 3.3vw; border-left: 1px solid #324038 }
-.features a:first-child { padding-left: 0; border: 0 }
-.features a:last-child { padding-right: 0 }
-.features .icon { color: var(--lime); width: 40px; height: 40px; stroke-width: 1.65 }
-.features .up { position: absolute; top: 4px; right: 3.3vw; width: 23px; height: 23px; color: #82968a; transition: transform .2s }
-.features a:last-child .up { right: 0 }
-.features h2 { font-size: clamp(23px, 1.89vw, 32px); margin-top: 18px; letter-spacing: -.032em }
-.features p { font-size: clamp(15px, 1.13vw, 19px); margin-top: 8px }
-.features a:hover h2, .features a:hover .up, .choices a:hover { color: var(--lime) }
-.features a:hover .up { transform: translate(3px,-3px) }
-#mission .split > div:last-child { font-size: clamp(18px, 1.38vw, 22px) }
+.film-caption a { white-space: nowrap }
+.home footer { padding-block: clamp(24px, 2.7vw, 42px) }
+.home footer .shell { display: flex; align-items: center; flex-wrap: wrap; gap: 20px }
+.home footer .brand { font-size: clamp(17px, 1.5vw, 22px); gap: 9px }
+.home .foot-links { margin: 0; font-size: 14px }
+@media (max-width: 680px) {
+  .home { --shell: 92% }
+  .film-caption { align-items: flex-start; gap: 10px; padding-block: 10px; line-height: 1.45 }
+  .home .foot-links { width: 100%; justify-content: space-between; gap: 8px; font-size: 13px }
+  .home .foot-links a { padding-block: 8px }
+}
+
 .banner { background: linear-gradient(90deg,#050b09ec, #050b09a6 39%,transparent 75%),url(media/campus.jpg) center 28% / cover }
 .banner .shell { padding-block: var(--pad) }
 .banner p:not(.eyebrow) { max-width: min(45vw, 560px); color: #e3ebe4 }
@@ -134,6 +151,7 @@ summary:hover, details[open] summary { color: var(--lime) }
 .directory { padding-block: clamp(24px,3vw,52px); align-items: start; grid-template-columns: 32% minmax(0,1fr) }
 .choices { display: grid; gap: 6px }
 .choices a { padding: 18px; display: flex; align-items: center; gap: 14px; color: #d8e4dd; line-height: 1.3; letter-spacing: -.015em; font-weight: 500; border-radius: 8px; border: 1px solid var(--line) }
+.choices a:hover { color: var(--lime) }
 .choices .arrow { margin-left: auto; width: 19px }
 .choices a[aria-current] { color: var(--lime); border-color: #688d54; background: #19291c }
 .panels article + article:not([hidden]) { margin-top: 34px }
@@ -173,8 +191,6 @@ footer { border-top: 1px solid var(--line); padding-block: 44px }
 @media (max-width: 1100px) {
   :root { --shell: 91% }
   #primary { font-size: 15px }
-  .hero h1 { font-size: 4.12vw }
-  .hero-copy { padding-block: 48px }
   .btn { font-size: 15px; padding-inline: 17px; gap: 9px }
   .actions { gap: 12px }
   .directory, .split { gap: 5% }
@@ -188,13 +204,7 @@ footer { border-top: 1px solid var(--line); padding-block: 44px }
   #primary { gap: 14px }
   .nav-group button { padding: 12px 2px 12px 5px }
   .join-btn { padding-inline: 13px }
-  .hero .btn { font-size: 14px; padding: 12px; min-height: 46px }
-  .hero .actions { gap: 8px }
   .eyebrow { font-size: 11px; gap: 10px }
-  .features a { padding-inline: 2.5vw }
-  .features .up { right: 2.5vw }
-  .features h2 { font-size: 21px }
-  .features .icon:not(.up) { width: 33px; height: 33px }
   .directory { grid-template-columns: 35% minmax(0,1fr) }
   .choices a { font-size: 15px }
   .banner h1 { max-width: 58% }
@@ -211,18 +221,9 @@ footer { border-top: 1px solid var(--line); padding-block: 44px }
   .brand { font-size: 20px; gap: 8px }
   .join-btn { min-height: 36px; padding: 9px 12px; font-size: 14px; gap: 6px }
   .join-btn .icon { width: 16px; height: 16px }
-  .hero h1 { font-size: min(7.18vw, 46px); line-height: 1.17 }
   .eyebrow { margin-bottom: 16px; letter-spacing: .09em }
   .eyebrow::before { width: 23px }
   .lead { font-size: 17px; max-width: 55ch; margin-top: 18px }
-  .hero .actions { margin-top: 22px; gap: 10px }
-  .features { grid-template-columns: 1fr; padding-block: 10px }
-  .features a { border: none; padding: 24px 34px 24px 54px !important }
-  .features a + a { border-top: 1px solid var(--line) }
-  .features h2 { margin: 0 }
-  .features p { margin-top: 5px; line-height: 1.45 }
-  .features .icon { position: absolute; left: 0; top: 24px }
-  .features .up { left: auto; right: 0; width: 20px; top: 26px }
   .banner { background-position: 70% center; background-image: linear-gradient(90deg,#030805ef,#03080560),url(media/campus.jpg) }
   .edu-hero { background-image: linear-gradient(90deg,#030805ef,#03080560),url(media/education.jpg) }
   .banner h1, .banner p:not(.eyebrow) { max-width: 100% }
@@ -234,17 +235,9 @@ footer { border-top: 1px solid var(--line); padding-block: 44px }
   .cta, .foot-head { flex-direction: column; align-items: flex-start; text-align: left }
   .foot-links { gap: 12px 20px }
 }
-@media (max-width: 480px) {
-  .hero h1 { font-size: 9.65vw; line-height: 1.05; text-wrap: balance }
-  .hero h1 span { white-space: nowrap }
-  .hero .btn { font-size: 13px; padding: 10px; gap: 6px }
-}
 @media (max-width: 380px) {
   .brand { font-size: 18px }
   .join-btn .icon { display: none }
-  .hero .eyebrow { letter-spacing: .04em; font-size: 10px }
-  .hero .actions { gap: 6px }
-  .hero .btn { font-size: 12px; padding-inline: 8px }
 }
 
 @media (min-width: 680px) and (max-width: 760px) {
