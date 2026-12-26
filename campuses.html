@@ -7,9 +7,9 @@
   <meta name="description" content="Explore the SportVision Hub campus network and learn how faculty, students, and collegiate sports teams can collaborate.">
   <meta name="theme-color" content="#080e0c">
   <link rel="icon" href="media/mark.svg">
-  <link rel="stylesheet" href="svh-v6.css?v=10">
-  <link rel="stylesheet" href="campuses.css?v=3">
-  <script src="svh-v6.js?v=11" defer></script>
+  <link rel="stylesheet" href="svh-v6.css?v=12">
+  <link rel="stylesheet" href="campuses.css?v=4">
+  <script src="svh-v6.js?v=12" defer></script>
 </head>
 <body class="campuses">
 <a class="skip" href="#main">Skip to content</a>
@@ -46,50 +46,13 @@
   <section class="network-hero" aria-labelledby="network-heading">
     <div class="network-copy">
       <h1 id="network-heading">Across Campuses</h1>
-      <p>Students, faculty, and coaches<br> analyze sports video together.</p>
+      <p>Students, faculty, and coaches<br> analyze sports video together</p>
     </div>
-    <div class="network-film" aria-hidden="true">
-      <img src="media/campus-sports.jpg" width="2172" height="724" alt="" fetchpriority="high">
-      <svg class="film-layer" viewBox="0 0 2172 724" fill="none" stroke="currentColor">
-        <defs>
-          <linearGradient id="trail" x2="1" y2="0">
-            <stop stop-color="currentColor" stop-opacity="0"/>
-            <stop offset="1" stop-color="currentColor"/>
-          </linearGradient>
-          <pattern id="ticks" width="48" height="24" patternUnits="userSpaceOnUse">
-            <path d="M1 0v9M25 0v5" stroke="white" opacity=".5" stroke-width="1.5"/>
-          </pattern>
-        </defs>
-        <!-- Ball tracking -->
-        <path d="M54 397Q140 561 457 558" stroke="url(#trail)" stroke-linecap="round" stroke-width="5" stroke-dasharray="2 16"/>
-        <path d="M477 494h-22v22m106-22h22v22m-128 82v22h22m84 0h22v-22" stroke-width="5"/>
-        <path d="M519 494v-34h62" stroke-width="2"/>
-        <text x="535" y="449" fill="currentColor" stroke="none" font-size="19" font-family="monospace" letter-spacing="2">BALL</text>
-        <!-- Pose landmarks on the gymnast's arms -->
-        <path d="M1843 267 1915 279 1981 285M2054 251 2080 181 2107 111" stroke-width="4"/>
-        <g fill="currentColor" stroke-width="1">
-          <circle cx="1843" cy="267" r="6"/><circle cx="1915" cy="279" r="6"/><circle cx="1981" cy="285" r="6"/>
-          <circle cx="2054" cy="251" r="6"/><circle cx="2080" cy="181" r="6"/><circle cx="2107" cy="111" r="6"/>
-        </g>
-        <!-- Illustrative clip activity and frame ruler -->
-        <g transform="translate(1870 533)" stroke="none">
-          <rect x="-16" y="-16" width="288" height="122" rx="10" fill="#060b0e" fill-opacity=".78" stroke="#a5b8bd" stroke-opacity=".33"/>
-          <text y="9" fill="white" font-size="19" font-weight="500">Clip activity</text>
-          <path d="M0 30h255M0 57h255M0 84h255" stroke="white" stroke-opacity=".18"/>
-          <path d="M2 84V72m10 12V65m10 19V69m10 15V72m10 12V67m30 17V61m10 23V68m10 16V61m10 23V54m10 30V62m10 22V57m10 27V65m40 19V51m10 33V60m10 24V69m30 15V58m10 26V65m10 19V72m10 12V68" stroke="#a1a9ac" stroke-width="6"/>
-          <path d="M52 84V49m10 35V56m80 28V46m10 38V29m10 55V39m40 45V53m10 31V44" stroke="currentColor" stroke-width="6"/>
-          <path d="M169 12v78" stroke="#fff" stroke-width="2"/>
-        </g>
-        <g transform="translate(54 672)">
-          <rect width="2064" height="20" fill="url(#ticks)" stroke="none"/>
-          <path d="M0 0H2064" stroke="white" stroke-opacity=".63" stroke-width="2"/>
-          <path d="M0-8V9M288-8V9M576-8V9M864-8V9M1152-8V9M1440-8V9M1728-8V9M2064-8V9" stroke="#fff" stroke-width="2"/>
-          <path d="M315 0h88m405 0h52m399 0h104m412 0h75" stroke-width="8" opacity=".55"/>
-          <path d="M1259 0h104" stroke-width="8"/>
-          <circle cx="1363" r="10" fill="currentColor"/>
-        </g>
-      </svg>
-    </div>
+    <dl class="network-stats" aria-label="Network overview">
+      <div><dt>Campuses</dt><dd>3</dd></div>
+      <div><dt>Students</dt><dd><span aria-hidden="true">—</span><span class="visually-hidden">Not yet reported</span></dd></div>
+      <div><dt>Sports Team</dt><dd>1</dd></div>
+    </dl>
   </section>
 
   <section class="school-grid" aria-label="Campus directory">
@@ -146,6 +109,24 @@
           </a>
         </li>
       </ul>
+    </article>
+  </section>
+
+  <section class="athletics" aria-labelledby="athletics-heading">
+    <h2 id="athletics-heading">Athletics Collaborations</h2>
+    <article class="team">
+      <div>
+        <h3><a href="https://auburntigers.com/sports/soccer" target="_blank" rel="noopener noreferrer">Auburn Women’s Soccer</a></h3>
+        <p>NCAA Division I <span aria-hidden="true">|</span> SEC</p>
+      </div>
+      <div class="team-solutions">
+        <h4>Solutions</h4>
+        <ul>
+          <li>Video Analysis</li>
+          <li>Opponent Scouting</li>
+          <li>Player Development</li>
+        </ul>
+      </div>
     </article>
   </section>
 

@@ -70,19 +70,31 @@
   route()
 
   document.querySelectorAll('.panels form').forEach(form => {
+    const panel = form.closest('article')
+    const status = form.querySelector('output')
+    const subject = 'SportVision Hub | ' + panel.querySelector('.eyebrow').textContent
+    form.querySelector('.copy-message').hidden = false
+    form.addEventListener('input', () => { status.textContent = '' })
     form.addEventListener('submit', async event => {
       event.preventDefault()
       const data = new FormData(form)
       const campus = data.get('campus').trim()
       const greeting = 'Hello, my name is ' + data.get('person').trim() + (campus ? ' from ' + campus : '') + '.'
-      const message = [greeting, form.closest('article').dataset.intro, data.get('interest').trim()].join('\n\n')
-      const status = form.querySelector('output')
-      try {
-        await navigator.clipboard.writeText(message)
-        status.textContent = 'Introduction copied. You can paste it into an email.'
-      } catch {
-        status.textContent = 'Select and copy your introduction below.\n\n' + message
+      const message = [greeting, panel.dataset.intro, data.get('interest').trim()]
+        .join('\n\n').replace(/\r?\n/g, '\r\n')
+
+      if (event.submitter?.value === 'copy') {
+        try {
+          await navigator.clipboard.writeText(message)
+          status.textContent = 'Message copied. Paste it into your email.'
+        } catch {
+          status.textContent = 'Select and copy your message below.\n\n' + message
+        }
+        return
       }
+
+      status.textContent = 'If your email app didn’t open, use Copy message and paste it into your email.'
+      window.location.href = form.action + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(message)
     })
   })
 

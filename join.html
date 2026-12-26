@@ -7,8 +7,8 @@
   <meta name="description" content="Join SportVision Hub as a student, coach, faculty member, developer, or researcher.">
   <meta name="theme-color" content="#080e0c">
       <link rel="icon" href="media/mark.svg">
-      <link rel="stylesheet" href="svh-v6.css?v=10">
-  <script src="svh-v6.js?v=10" defer></script>
+      <link rel="stylesheet" href="svh-v6.css?v=12">
+  <script src="svh-v6.js?v=12" defer></script>
 </head>
 <body class="join">
 <a class="skip" href="#main">Skip to content</a>
@@ -42,7 +42,7 @@
   </div>
 </header>
 <main id="main">
-  <section class="shell join-head"><p class="eyebrow">Join Us</p><h1>From Learning to<br><em>Real-World Impact</em></h1></section>
+  <section class="shell join-head"><p class="eyebrow">Join Us</p><h1>From Learning to <em>Real-World Impact</em></h1></section>
   <section class="shell directory" aria-label="Participation paths">
     <nav class="choices" aria-label="Choose your role">
       <a href="#students"><svg class="icon edu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M1 9 12 4l11 5-11 5L1 9Zm5 3v5q6 5 12 0v-5m4-2v7"/></svg><span>Students</span><svg class="icon arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
@@ -53,45 +53,77 @@
     <div class="panels">
       <article id="students" data-intro="I’m a student interested in learning video AI and working on a sports project.">
         <p class="eyebrow">Students</p><h2>Start Your Journey</h2><p>Learn video AI, develop practical skills, and work on real sports projects.</p>
-        <form>
-      <label>Your name<input required autocomplete="name" name="person"></label>
-      <label>School or organization<input autocomplete="organization" name="campus"></label>
-      <label>Which sport or skill would you like to explore?<textarea required name="interest" rows="3"></textarea></label>
-          <p class="note">Prepare an introduction to share with your campus contact. Nothing is sent from this page.</p>
-          <button class="btn" type="submit"><svg class="icon copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M8 8h13v13H8ZM4 16H3V3h13v1"/></svg> Copy Introduction</button>
+        <form action="mailto:jzl0375@auburn.edu" method="post" enctype="text/plain">
+          <div class="contact-fields">
+            <label>Your name<input required autocomplete="name" name="person"></label>
+            <label>School or organization<input autocomplete="organization" name="campus"></label>
+          </div>
+          <label>Which sport or skill would you like to explore?<textarea required name="interest" rows="3"></textarea></label>
+          <p class="note">Review and send your message to <strong>jzl0375@auburn.edu</strong> in your email app.</p>
+          <div class="mail-actions">
+            <button class="btn" type="submit">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></svg>
+              Open email app
+            </button>
+            <button class="copy-message" type="submit" value="copy" hidden>Copy message</button>
+          </div>
           <output aria-live="polite"></output>
         </form>
       </article>
       <article id="coaches" data-intro="I coach a collegiate team and would like to discuss a video analysis project.">
         <p class="eyebrow">Coaches</p><h2>Connect With Us</h2><p>Explore sports AI tools with student analysts.</p>
-        <form>
-      <label>Your name<input required autocomplete="name" name="person"></label>
-      <label>School or organization<input autocomplete="organization" name="campus"></label>
-      <label>What would you like to understand about your team or an opponent?<textarea required name="interest" rows="3"></textarea></label>
-          <p class="note">Prepare an introduction to share with your campus contact. Nothing is sent from this page.</p>
-          <button class="btn" type="submit"><svg class="icon copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M8 8h13v13H8ZM4 16H3V3h13v1"/></svg> Copy Introduction</button>
+        <form action="mailto:jzl0375@auburn.edu" method="post" enctype="text/plain">
+          <div class="contact-fields">
+            <label>Your name<input required autocomplete="name" name="person"></label>
+            <label>School or organization<input autocomplete="organization" name="campus"></label>
+          </div>
+          <label>What would you like to understand about your team or an opponent?<textarea required name="interest" rows="3"></textarea></label>
+          <p class="note">Review and send your message to <strong>jzl0375@auburn.edu</strong> in your email app.</p>
+          <div class="mail-actions">
+            <button class="btn" type="submit">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></svg>
+              Open email app
+            </button>
+            <button class="copy-message" type="submit" value="copy" hidden>Copy message</button>
+          </div>
           <output aria-live="polite"></output>
         </form>
       </article>
       <article id="faculty" data-intro="I’m interested in connecting my campus with SportVision Hub.">
         <p class="eyebrow">Faculty</p><h2>Join Our Network</h2><p>Bring video-centric AI education and research to your campus.</p>
-        <form>
-      <label>Your name<input required autocomplete="name" name="person"></label>
-      <label>School or organization<input autocomplete="organization" name="campus"></label>
-      <label>Which course, research area, or team could be involved?<textarea required name="interest" rows="3"></textarea></label>
-          <p class="note">Prepare an introduction to share with your campus contact. Nothing is sent from this page.</p>
-          <button class="btn" type="submit"><svg class="icon copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M8 8h13v13H8ZM4 16H3V3h13v1"/></svg> Copy Introduction</button>
+        <form action="mailto:jzl0375@auburn.edu" method="post" enctype="text/plain">
+          <div class="contact-fields">
+            <label>Your name<input required autocomplete="name" name="person"></label>
+            <label>School or organization<input autocomplete="organization" name="campus"></label>
+          </div>
+          <label>Which course, research area, or team could be involved?<textarea required name="interest" rows="3"></textarea></label>
+          <p class="note">Review and send your message to <strong>jzl0375@auburn.edu</strong> in your email app.</p>
+          <div class="mail-actions">
+            <button class="btn" type="submit">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></svg>
+              Open email app
+            </button>
+            <button class="copy-message" type="submit" value="copy" hidden>Copy message</button>
+          </div>
           <output aria-live="polite"></output>
         </form>
       </article>
       <article id="developers" data-intro="I’d like to contribute to SportVision Hub’s video AI research or software.">
         <p class="eyebrow">Developers &amp; Researchers</p><h2>Contribute</h2><p>Contribute to open-source video AI, datasets, and research.</p>
-        <form>
-      <label>Your name<input required autocomplete="name" name="person"></label>
-      <label>School or organization<input autocomplete="organization" name="campus"></label>
-      <label>Which research question, tool, or dataset interests you?<textarea required name="interest" rows="3"></textarea></label>
-          <p class="note">Prepare an introduction to share with your campus contact. Nothing is sent from this page.</p>
-          <button class="btn" type="submit"><svg class="icon copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M8 8h13v13H8ZM4 16H3V3h13v1"/></svg> Copy Introduction</button>
+        <form action="mailto:jzl0375@auburn.edu" method="post" enctype="text/plain">
+          <div class="contact-fields">
+            <label>Your name<input required autocomplete="name" name="person"></label>
+            <label>School or organization<input autocomplete="organization" name="campus"></label>
+          </div>
+          <label>Which research question, tool, or dataset interests you?<textarea required name="interest" rows="3"></textarea></label>
+          <p class="note">Review and send your message to <strong>jzl0375@auburn.edu</strong> in your email app.</p>
+          <div class="mail-actions">
+            <button class="btn" type="submit">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></svg>
+              Open email app
+            </button>
+            <button class="copy-message" type="submit" value="copy" hidden>Copy message</button>
+          </div>
           <output aria-live="polite"></output>
         </form>
       </article>
