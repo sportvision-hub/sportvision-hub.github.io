@@ -69,14 +69,6 @@
   window.addEventListener('hashchange', route)
   route()
 
-  // Unconfirmed roles are available in the local review copy only.
-  if (document.body.classList.contains('campuses') &&
-    (location.protocol === 'file:' || ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname))) {
-    const preview = document.createElement('script')
-    preview.src = 'campus-preview.js'
-    document.head.append(preview)
-  }
-
   document.querySelectorAll('.panels form').forEach(form => {
     form.addEventListener('submit', async event => {
       event.preventDefault()
